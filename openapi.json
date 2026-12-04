@@ -1,0 +1,1060 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BlockchainDorada + Casco-PQC v3.0 Audit Harness API",
+    "description": "Public, Zero-Knowledge Black-Box Audit Harness and REST API for **BlockchainDorada** and **Casco-PQC v3.0 (CNSA 2.0 Hybrid: NIST FIPS 203 ML-KEM-1024 + FIPS 204 ML-DSA-87 + PLLE-v12 Module-LWE + RNGR-F F_p + Merkle-WOTS+ + SLH-PHI256 + Rust CT Core)**.\n\nHumans and autonomous AI agents can inject arbitrary payloads, nonces, and algorithm configurations to independently verify every subsystem while ephemeral secrets remain scrubbed.",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Health & Spec"
+        ],
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Health & Spec"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/spec": {
+      "get": {
+        "tags": [
+          "Health & Spec"
+        ],
+        "summary": "Get Spec",
+        "description": "Returns full public specification, configurable parameters, and IP-protection policy.",
+        "operationId": "get_spec_api_v1_spec_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/audit/full": {
+      "post": {
+        "tags": [
+          "Zero-Knowledge Audit Harness"
+        ],
+        "summary": "Run Full Audit",
+        "description": "Executes a complete end-to-end Zero-Knowledge black-box audit across all\nCasco-PQC v3.0 and BlockchainDorada subsystems using the caller's own inputs\nand configurations. No private key material is ever returned.",
+        "operationId": "run_full_audit_api_v1_audit_full_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FullAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pqc/verify-cert": {
+      "post": {
+        "tags": [
+          "Zero-Knowledge Audit Harness"
+        ],
+        "summary": "Verify Cert",
+        "description": "Stateless verifier for OSVC / Casco-PQC certificates (v3, v2, v1, ed25519).",
+        "operationId": "verify_cert_api_v1_pqc_verify_cert_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyCertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tx/simulate": {
+      "post": {
+        "tags": [
+          "Blockchain & Tokens"
+        ],
+        "summary": "Simulate Tx",
+        "operationId": "simulate_tx_api_v1_tx_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TxSimulateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vm/execute": {
+      "post": {
+        "tags": [
+          "DoradaVM & Oracle"
+        ],
+        "summary": "Vm Execute",
+        "operationId": "vm_execute_api_v1_vm_execute_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VMExecuteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/oracle/attest": {
+      "post": {
+        "tags": [
+          "DoradaVM & Oracle"
+        ],
+        "summary": "Oracle Attest",
+        "operationId": "oracle_attest_api_v1_oracle_attest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OracleAttestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/amm/quote-swap": {
+      "post": {
+        "tags": [
+          "Blockchain & Tokens"
+        ],
+        "summary": "Amm Quote Swap",
+        "operationId": "amm_quote_swap_api_v1_amm_quote_swap_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AMMSwapRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tnft/seal": {
+      "post": {
+        "tags": [
+          "Blockchain & Tokens"
+        ],
+        "summary": "Tnft Seal",
+        "operationId": "tnft_seal_api_v1_tnft_seal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TNFTSealRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/escrow/roundtrip": {
+      "post": {
+        "tags": [
+          "Escrow & Cross-Chain Bridge"
+        ],
+        "summary": "Escrow Roundtrip",
+        "operationId": "escrow_roundtrip_api_v1_escrow_roundtrip_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EscrowRoundtripRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bridge/migrate": {
+      "post": {
+        "tags": [
+          "Escrow & Cross-Chain Bridge"
+        ],
+        "summary": "Bridge Migrate",
+        "operationId": "bridge_migrate_api_v1_bridge_migrate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BridgeMigrateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/docs/guide": {
+      "get": {
+        "tags": [
+          "Public Docs & Examples"
+        ],
+        "summary": "Get Public Api Guide",
+        "description": "Returns the complete Markdown API & OpenAPI audit harness guide.",
+        "operationId": "get_public_api_guide_api_v1_docs_guide_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/docs/security-claims": {
+      "get": {
+        "tags": [
+          "Public Docs & Examples"
+        ],
+        "summary": "Get Security Claims Doc",
+        "description": "Returns the formal Threat Model, Cryptographic Reductions, and IP boundary document.",
+        "operationId": "get_security_claims_doc_api_v1_docs_security_claims_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/docs/audit-playbook": {
+      "get": {
+        "tags": [
+          "Public Docs & Examples"
+        ],
+        "summary": "Get Audit Playbook Doc",
+        "description": "Returns the step-by-step Zero-Trust / Zero-Knowledge audit playbook for any human or AI auditor.",
+        "operationId": "get_audit_playbook_doc_api_v1_docs_audit_playbook_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/docs/examples": {
+      "get": {
+        "tags": [
+          "Public Docs & Examples"
+        ],
+        "summary": "Get Public Examples",
+        "description": "Returns ready-to-run curl, Python SDK, and JS SDK audit examples for humans and AI agents.",
+        "operationId": "get_public_examples_api_v1_docs_examples_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AMMSwapRequest": {
+        "properties": {
+          "reserve_a": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Reserve A",
+            "default": 1000000
+          },
+          "reserve_b": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Reserve B",
+            "default": 2000000
+          },
+          "amount_in_a": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Amount In A",
+            "default": 10000
+          }
+        },
+        "type": "object",
+        "title": "AMMSwapRequest"
+      },
+      "BridgeMigrateRequest": {
+        "properties": {
+          "source_chain": {
+            "type": "string",
+            "enum": [
+              "bitcoin",
+              "ethereum",
+              "solana"
+            ],
+            "title": "Source Chain",
+            "default": "ethereum"
+          },
+          "source_address": {
+            "type": "string",
+            "title": "Source Address",
+            "default": "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
+          },
+          "target_dorada_address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Dorada Address"
+          },
+          "amount_units": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Amount Units",
+            "default": 500000
+          }
+        },
+        "type": "object",
+        "title": "BridgeMigrateRequest"
+      },
+      "EscrowRoundtripRequest": {
+        "properties": {
+          "secret_asset_text": {
+            "type": "string",
+            "title": "Secret Asset Text",
+            "default": "CONFIDENTIAL-BANK-SETTLEMENT-KEY"
+          },
+          "module_lwe_k": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "title": "Module Lwe K",
+            "default": 4
+          }
+        },
+        "type": "object",
+        "title": "EscrowRoundtripRequest"
+      },
+      "FullAuditRequest": {
+        "properties": {
+          "payload_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payload Text",
+            "description": "Arbitrary plaintext input.",
+            "default": "BlockchainDorada Full ZK Audit 2026"
+          },
+          "payload_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payload Hex",
+            "description": "Optional hex binary payload (overrides payload_text)."
+          },
+          "challenge_nonce_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Challenge Nonce Hex",
+            "description": "Optional >=16-byte hex freshness nonce."
+          },
+          "module_lwe_k": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "title": "Module Lwe K",
+            "description": "PLLE-v12 Module-LWE rank (3=768-D, 4=1024-D).",
+            "default": 4
+          },
+          "merkle_height": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Merkle Height",
+            "description": "Merkle-WOTS+ tree height (2^height leaves).",
+            "default": 2
+          },
+          "avalanche_trials": {
+            "type": "integer",
+            "maximum": 64.0,
+            "minimum": 1.0,
+            "title": "Avalanche Trials",
+            "description": "1-bit mutation trials for PHI256-v2 SAC.",
+            "default": 16
+          },
+          "tamper_bit_index": {
+            "type": "integer",
+            "maximum": 255.0,
+            "minimum": 0.0,
+            "title": "Tamper Bit Index",
+            "description": "Bit index to flip for tamper-rejection test.",
+            "default": 0
+          },
+          "pt20_mint_amount": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Pt20 Mint Amount",
+            "description": "Initial PT-20 mint amount.",
+            "default": 1000000
+          },
+          "pt20_transfer_amount": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Pt20 Transfer Amount",
+            "description": "PT-20 transfer amount (<= mint).",
+            "default": 250000
+          },
+          "amm_reserve_a": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Amm Reserve A",
+            "description": "AMM pool reserve A.",
+            "default": 1000000
+          },
+          "amm_reserve_b": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Amm Reserve B",
+            "description": "AMM pool reserve B.",
+            "default": 2000000
+          },
+          "amm_swap_in": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Amm Swap In",
+            "description": "AMM swap input amount A.",
+            "default": 10000
+          },
+          "oracle_f_exp": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Oracle F Exp",
+            "description": "Oracle expressive force F_exp.",
+            "default": 100
+          },
+          "oracle_m_c": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Oracle M C",
+            "description": "Oracle cognitive mass M_c.",
+            "default": 1
+          },
+          "oracle_reynolds": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Oracle Reynolds",
+            "description": "Oracle Reynolds number Re.",
+            "default": 12
+          },
+          "oracle_i_mod": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Oracle I Mod",
+            "description": "Oracle structural inertia I_mod.",
+            "default": 1
+          },
+          "bridge_source_chain": {
+            "type": "string",
+            "enum": [
+              "bitcoin",
+              "ethereum",
+              "solana"
+            ],
+            "title": "Bridge Source Chain",
+            "description": "Legacy ECC chain for PQC vault test.",
+            "default": "bitcoin"
+          },
+          "bridge_source_address": {
+            "type": "string",
+            "title": "Bridge Source Address",
+            "description": "Source chain address.",
+            "default": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh"
+          },
+          "bridge_amount_units": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Bridge Amount Units",
+            "description": "Units to lock in PQC vault.",
+            "default": 100000000
+          }
+        },
+        "type": "object",
+        "title": "FullAuditRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "OracleAttestRequest": {
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "title": "Claim Id",
+            "default": "oracle_audit_claim"
+          },
+          "statement_text": {
+            "type": "string",
+            "title": "Statement Text",
+            "default": "Telemetry: Phase-Lock Verified"
+          },
+          "f_exp": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "F Exp",
+            "default": 100
+          },
+          "m_c": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "M C",
+            "default": 1
+          },
+          "reynolds": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Reynolds",
+            "default": 12
+          },
+          "i_mod": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "I Mod",
+            "default": 1
+          },
+          "use_cnsa2": {
+            "type": "boolean",
+            "title": "Use Cnsa2",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "OracleAttestRequest"
+      },
+      "TNFTSealRequest": {
+        "properties": {
+          "token_id": {
+            "type": "string",
+            "title": "Token Id",
+            "default": "TNFT-AUDIT-001"
+          },
+          "content_text": {
+            "type": "string",
+            "title": "Content Text",
+            "default": "Immutable Topological Knot Asset"
+          },
+          "tamper_test": {
+            "type": "boolean",
+            "title": "Tamper Test",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "TNFTSealRequest"
+      },
+      "TxSimulateRequest": {
+        "properties": {
+          "mint_amount": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Mint Amount",
+            "default": 1000000
+          },
+          "transfer_amount": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Transfer Amount",
+            "default": 250000
+          },
+          "memo": {
+            "type": "string",
+            "title": "Memo",
+            "default": "PT20 PQC Transfer"
+          },
+          "tamper_test": {
+            "type": "boolean",
+            "title": "Tamper Test",
+            "description": "Also verify tampered TX is rejected.",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "TxSimulateRequest"
+      },
+      "VMExecuteRequest": {
+        "properties": {
+          "contract_id": {
+            "type": "string",
+            "title": "Contract Id",
+            "default": "custom_contract_v1"
+          },
+          "bytecode": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {}
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Bytecode",
+            "description": "DoradaVM opcodes: PUSH, ARG, LOAD, STORE, ADD, SUB, MUL, MOD_FP, ASSERT_GE, HOOK, EMIT, HALT.",
+            "default": [
+              [
+                "LOAD",
+                "vault"
+              ],
+              [
+                "ARG",
+                "deposit"
+              ],
+              [
+                "ADD",
+                null
+              ],
+              [
+                "STORE",
+                "vault"
+              ],
+              [
+                "LOAD",
+                "vault"
+              ],
+              [
+                "HOOK",
+                null
+              ],
+              [
+                "EMIT",
+                "Deposited"
+              ],
+              [
+                "HALT",
+                null
+              ]
+            ]
+          },
+          "initial_storage": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Initial Storage",
+            "default": {
+              "vault": 100
+            }
+          },
+          "args": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Args",
+            "default": {
+              "deposit": 50
+            }
+          },
+          "max_steps": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": 1.0,
+            "title": "Max Steps",
+            "default": 1000
+          },
+          "max_call_depth": {
+            "type": "integer",
+            "maximum": 16.0,
+            "minimum": 1.0,
+            "title": "Max Call Depth",
+            "default": 4
+          },
+          "simulate_reentrancy": {
+            "type": "boolean",
+            "title": "Simulate Reentrancy",
+            "description": "Injects reentrant call at HOOK to test atomic rollback.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "VMExecuteRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VerifyCertRequest": {
+        "properties": {
+          "cert": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Cert",
+            "description": "Signed OSVC certificate JSON."
+          },
+          "keys": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Keys",
+            "description": "Map of {key_id: public_key_b64}."
+          }
+        },
+        "type": "object",
+        "required": [
+          "cert",
+          "keys"
+        ],
+        "title": "VerifyCertRequest"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Health & Spec",
+      "description": "Service status, runtime capabilities, and public cryptographic specifications."
+    },
+    {
+      "name": "Zero-Knowledge Audit Harness",
+      "description": "Black-box audit endpoints where humans and AIs inject arbitrary inputs and configurations without exposing private IP."
+    },
+    {
+      "name": "Blockchain & Tokens",
+      "description": "Exact-integer PT-20 tokens, Phase-Lock AMM swaps, T-NFT topological knots, and OSVC-certified blocks."
+    },
+    {
+      "name": "DoradaVM & Oracle",
+      "description": "Deterministic smart contract sandbox with anti-reentrancy rollback and exact integer Q-Factor oracle."
+    },
+    {
+      "name": "Escrow & Cross-Chain Bridge",
+      "description": "1024-D PQC-Zero Escrow and post-quantum migration vaults for Bitcoin, Ethereum, and Solana."
+    },
+    {
+      "name": "Public Docs & Examples",
+      "description": "Machine- and human-readable markdown guides, security claims, and copy-paste audit examples served directly over HTTP."
+    }
+  ]
+}
