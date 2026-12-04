@@ -8,8 +8,8 @@
 
 To maintain strict scientific honesty for external cryptanalysts and auditors, we separate our assertions into three categories:
 
-1. **Proven Machine-Checked Invariants (Lean 4):**
-   * Exact algebraic properties verified with `0` errors and `0` `sorry` in [`lean4/PostQuantumInvariants.lean`](../lean4/PostQuantumInvariants.lean) and [`lean4/BlockchainDoradaInvariants.lean`](../lean4/BlockchainDoradaInvariants.lean): Shannon OTP involutivity, XOR key annihilation, Ramanujan $d=6$ spectral gap inequality, $\mathbb{F}_{2^{61}-1}$ modular closure (`calugareanu_mod_fp_closure`), `PT-20` supply conservation, `AMM` reserve positivity, and `DoradaVM` call-depth bound.
+1. **Proven Machine-Checked Invariants (Lean 4 — 13 theorems, `0` errors, `0` `sorry`):**
+   * Elementary algebraic, arithmetic, and resource-bounding invariants verified in [`lean4/PostQuantumInvariants.lean`](../lean4/PostQuantumInvariants.lean) and [`lean4/BlockchainDoradaInvariants.lean`](../lean4/BlockchainDoradaInvariants.lean): Shannon OTP involutivity & injectivity, XOR key annihilation, universal Ramanujan spectral gap for all $d \ge 6$, Winternitz checksum anti-forgery monotonicity, $\mathbb{F}_{2^{61}-1}$ and Ring-LWE modulus bounds, PT-20 supply conservation, Călugăreanu modular closure, universal AMM non-draining bound ($dy < r_b$), DoradaVM call-depth bound, and atomic rollback. These do not constitute full cryptographic security reductions.
 2. **Design Claims & Standard Composition Arguments (Not Yet Independently Audited):**
    * **KEM Hybrid Combiner:** Under the Random Oracle Model (ROM) for the 256-bit hash combiner, session-key indistinguishability aims to hold if **at least one** of NIST FIPS 203 `ML-KEM-1024` or the proprietary `PLLE-v12` (Module-LWE $k=4, q=3329, n=256$) + `RNGR-F` $\mathbb{F}_{2^{61}-1}$ layer remains unbroken. Full formal IND-CCA2 proof of the combined wrapper is a subject for external peer review.
    * **Triple-Redundant Signature (`casco-pqc-cnsa2-v3`):** Forging requires breaking `Ed25519`, NIST FIPS 204 `ML-DSA-87`, **and** hash-based `Merkle-WOTS+` (`XMSS-PHI256`) simultaneously.
