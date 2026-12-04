@@ -34,7 +34,9 @@ theorem pqc_zero_xor_annihilation (k : UInt64) :
 /-- Theorem 4: Universal Ramanujan spectral gap condition 4*d^2 - 28*d + 25 > 0 for ALL d >= 6. -/
 theorem ramanujan_spectral_gap_all_d_ge_6 (d : Nat) (hd : d ≥ 6) :
   4 * d * d + 25 > 28 * d := by
-  nlinarith
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hd
+  simp only [Nat.add_mul, Nat.mul_add]
+  omega
 
 /-- Theorem 5: Winternitz WOTS+ checksum anti-forgery monotonicity:
     if a message digit increases (d1 < d2 < w), its complementary checksum contribution

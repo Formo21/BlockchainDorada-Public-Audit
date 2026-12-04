@@ -42,14 +42,12 @@ theorem calugareanu_mod_fp_closure (wr phi_p p : Nat) (_h_p : p > 0) (h_phi : ph
 /-- Theorem 4: Universal Phase-Lock AMM non-draining bound:
     For ALL reserves r_a, r_b > 0 and input dx > 0, the integer floor swap output
     dy = (dx * 997 * r_b) / (r_a * 1000 + dx * 997) strictly satisfies dy < r_b. -/
-theorem amm_exact_swap_non_draining (r_a r_b dx : Nat) (ha : r_a > 0) (hb : r_b > 0) (hdx : dx > 0) :
+theorem amm_exact_swap_non_draining (r_a r_b dx : Nat) (ha : r_a > 0) (hb : r_b > 0) (_hdx : dx > 0) :
   (dx * 997 * r_b) / (r_a * 1000 + dx * 997) < r_b := by
   have hden : r_a * 1000 + dx * 997 > 0 := by omega
-  rw [Nat.div_lt_iff_lt_mul hden]
-  have h1 : dx * 997 * r_b < (r_a * 1000 + dx * 997) * r_b := by
-    have hpos : r_a * 1000 > 0 := by omega
-    nlinarith
-  exact h1
+  rw [Nat.div_lt_iff_lt_mul hden, Nat.mul_comm r_b (r_a * 1000 + dx * 997), Nat.add_mul]
+  have hpos : 0 < r_a * 1000 * r_b := Nat.mul_pos (Nat.mul_pos ha (by decide)) hb
+  exact Nat.lt_add_of_pos_left hpos
 
 /-- Theorem 5: DoradaVM call-depth guard enforces strict bounded recursion. -/
 theorem dorada_vm_depth_bound (depth max_depth : Nat) (h : depth < max_depth) :
