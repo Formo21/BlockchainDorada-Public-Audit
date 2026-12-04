@@ -502,6 +502,300 @@
           }
         }
       }
+    },
+    "/api/v1/testnet/faucet": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Faucet",
+        "description": "Mints Testnet PT-20 tokens into DoradaStore persistent SQLite WAL state.",
+        "operationId": "testnet_faucet_api_v1_testnet_faucet_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestnetFaucetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/tx": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Submit Tx",
+        "description": "Commits a persistent PT-20 transfer block with F_p Calugareanu-Moffatt seal into DoradaStore.",
+        "operationId": "testnet_submit_tx_api_v1_testnet_tx_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestnetTxRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/state/{address}": {
+      "get": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Get State",
+        "description": "Queries persistent PT-20 balance and nonce from DoradaStore.",
+        "operationId": "testnet_get_state_api_v1_testnet_state__address__get",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Address"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/blocks": {
+      "get": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet List Blocks",
+        "description": "Lists recent persistent blocks from DoradaStore.",
+        "operationId": "testnet_list_blocks_api_v1_testnet_blocks_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/vm/execute": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Vm Execute",
+        "description": "Executes DoradaVM using Layer 2 persistent atomic snapshots (os.replace + fsync).",
+        "operationId": "testnet_vm_execute_api_v1_testnet_vm_execute_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestnetVMRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/blob": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Put Blob",
+        "description": "Stores a payload in DoradaStore Layer 3 (Fibonacci chunks + AEAD + F_p Calugareanu-Moffatt seal).",
+        "operationId": "testnet_put_blob_api_v1_testnet_blob_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestnetBlobPutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/blob/{blob_id}": {
+      "get": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Get Blob",
+        "description": "Retrieves and verifies a Fibonacci-chunked AEAD blob from DoradaStore Layer 3.",
+        "operationId": "testnet_get_blob_api_v1_testnet_blob__blob_id__get",
+        "parameters": [
+          {
+            "name": "blob_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Blob Id"
+            }
+          },
+          {
+            "name": "key_label",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default-testnet-blob-key",
+              "title": "Key Label"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -835,6 +1129,159 @@
         "type": "object",
         "title": "TNFTSealRequest"
       },
+      "TestnetBlobPutRequest": {
+        "properties": {
+          "content_text": {
+            "type": "string",
+            "maxLength": 200000,
+            "minLength": 1,
+            "title": "Content Text"
+          },
+          "key_label": {
+            "type": "string",
+            "title": "Key Label",
+            "default": "default-testnet-blob-key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "content_text"
+        ],
+        "title": "TestnetBlobPutRequest"
+      },
+      "TestnetFaucetRequest": {
+        "properties": {
+          "address": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Address"
+          },
+          "amount_pt20": {
+            "type": "integer",
+            "maximum": 10000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Amount Pt20",
+            "default": 10000
+          }
+        },
+        "type": "object",
+        "required": [
+          "address"
+        ],
+        "title": "TestnetFaucetRequest"
+      },
+      "TestnetTxRequest": {
+        "properties": {
+          "sender": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Sender"
+          },
+          "receiver": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Receiver"
+          },
+          "amount_pt20": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Amount Pt20"
+          },
+          "memo": {
+            "type": "string",
+            "maxLength": 256,
+            "title": "Memo",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "sender",
+          "receiver",
+          "amount_pt20"
+        ],
+        "title": "TestnetTxRequest"
+      },
+      "TestnetVMRequest": {
+        "properties": {
+          "contract_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 2,
+            "title": "Contract Id"
+          },
+          "bytecode": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {}
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Bytecode",
+            "default": [
+              [
+                "LOAD",
+                "bal"
+              ],
+              [
+                "ARG",
+                "amt"
+              ],
+              [
+                "ADD",
+                null
+              ],
+              [
+                "STORE",
+                "bal"
+              ],
+              [
+                "HALT",
+                null
+              ]
+            ]
+          },
+          "default_storage": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Default Storage",
+            "default": {
+              "bal": 0
+            }
+          },
+          "args": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Args",
+            "default": {
+              "amt": 100
+            }
+          },
+          "simulate_reentrancy": {
+            "type": "boolean",
+            "title": "Simulate Reentrancy",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract_id"
+        ],
+        "title": "TestnetVMRequest"
+      },
       "TxSimulateRequest": {
         "properties": {
           "mint_amount": {
@@ -1051,6 +1498,10 @@
     {
       "name": "Escrow & Cross-Chain Bridge",
       "description": "1024-D PQC-Zero Escrow and post-quantum migration vaults for Bitcoin, Ethereum, and Solana."
+    },
+    {
+      "name": "Persistent Testnet (DoradaStore)",
+      "description": "SQLite WAL + atomic snapshot persistent Testnet ledger backed by DoradaStore."
     },
     {
       "name": "Public Docs & Examples",

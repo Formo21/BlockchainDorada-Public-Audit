@@ -33,6 +33,10 @@ Inspeccionar los JSON devueltos y confirmar ausencia total de:
 3. `POST /api/v1/oracle/attest`: probar flujo laminar ($Q \ge 80 \implies \text{SUPERCONDUCTIVE\_RELEASE}$) y flujo turbulento ($Q < 30 \implies \text{DISSIPATIVE\_SLASH}$).
 4. `POST /api/v1/tx/simulate`: verificar balance exacto, Zeckendorf libre de `'11'` y `tamper_rejected: true`.
 5. `POST /api/v1/amm/quote-swap`, `POST /api/v1/tnft/seal`, `POST /api/v1/escrow/roundtrip` y `POST /api/v1/bridge/migrate` (`bitcoin` | `ethereum` | `solana`).
+6. **Auditoría de `DoradaStore` (Capas 1–3 en Testnet Persistente):**
+   - Capa 1: `POST /api/v1/testnet/faucet` $\to$ `POST /api/v1/testnet/tx` $\to$ `GET /api/v1/testnet/state/{address}` y `GET /api/v1/testnet/blocks`.
+   - Capa 2: `POST /api/v1/testnet/vm/execute` (verificar `loaded_from_snapshot: true` en la 2ª llamada y `rollback` intacto con `simulate_reentrancy: true`).
+   - Capa 3: `POST /api/v1/testnet/blob` (con $>3\text{ KB}$ para forzar múltiples *chunks* de Fibonacci) $\to$ `GET /api/v1/testnet/blob/{blob_id}` (`verified_knot_and_aead: true`).
 
 ## Fase 6 — Dictamen Final
 Reportar: tabla de resultados observados, latencias medidas, evaluación frente a **NIST FIPS 203/204/205**, y estado de acreditación externa pendiente (criptoanálisis público / FIPS 140-3).
