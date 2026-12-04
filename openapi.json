@@ -1501,7 +1501,7 @@
     },
     {
       "name": "Persistent Testnet (DoradaStore)",
-      "description": "SQLite WAL + atomic snapshot persistent Testnet ledger backed by DoradaStore."
+      "description": "Supabase PostgreSQL / SQLite WAL + atomic snapshot persistent Testnet ledger backed by DoradaStore."
     },
     {
       "name": "Public Docs & Examples",

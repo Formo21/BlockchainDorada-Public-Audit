@@ -67,7 +67,7 @@ curl -s -X POST http://localhost:8080/api/v1/audit/full \
 | **`POST /api/v1/tnft/seal`** | Sella un `TopologicalNFTPQC` en $\mathbb{F}_{2^{61}-1}$ ($L_k = Wr + Tw$) y verifica rechazo ante alteración. | `token_id`, `content_text`, `tamper_test` |
 | **`POST /api/v1/escrow/roundtrip`** | Bloquea un secreto con `PQCZeroEscrow` (`PLLE-v12` + `RNGR-F` + `AEAD`), lo desbloquea con el receptor autorizado y verifica el bloqueo al intruso. | `secret_asset_text`, `module_lwe_k` (`1..4`) |
 | **`POST /api/v1/bridge/migrate`** | Emite un recibo de custodia PQC (`ML-DSA-87 + SLH-PHI256`) para migrar desde cadenas ECC deprecadas (`bitcoin`, `ethereum`, `solana`) hacia `BlockchainDorada`. | `source_chain`, `source_address`, `target_dorada_address`, `amount_units` |
-| **`POST /api/v1/testnet/faucet`** | Emite tokens `PT-20` en la Testnet persistente (`DoradaStore` Capa 1 SQLite WAL). | `address`, `amount_pt20` |
+| **`POST /api/v1/testnet/faucet`** | Emite tokens `PT-20` en la Testnet persistente (`DoradaStore` Capa 1: Supabase PostgreSQL / SQLite WAL). | `address`, `amount_pt20` |
 | **`POST /api/v1/testnet/tx`** | Ejecuta una transferencia `PT-20` persistente y sella el bloque con `F_p` Călugăreanu-Moffatt. | `sender`, `receiver`, `amount_pt20`, `memo` |
 | **`GET /api/v1/testnet/state/{address}`** y **`GET /api/v1/testnet/blocks`** | Consulta saldo/nonce y lista bloques persistidos en `DoradaStore`. | `address`, `limit` |
 | **`POST /api/v1/testnet/vm/execute`** | Ejecuta `DoradaVM` con *snapshots* atómicos persistentes en disco (`DoradaStore` Capa 2) y *rollback* anti-reentrancia. | `contract_id`, `bytecode`, `default_storage`, `args`, `simulate_reentrancy` |
