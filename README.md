@@ -17,6 +17,13 @@ Proprietary internal implementations (PPU silicon RTL, internal `RNGR-F` topolog
 
 ---
 
+## Official Zenodo DOIs
+* **Package 1 (Whitepaper, Security Claims & OpenAPI):** [`10.5281/zenodo.24834168`](https://doi.org/10.5281/zenodo.24834168)
+* **Package 2 (Lean 4 Formal Verification):** [`10.5281/zenodo.24834177`](https://doi.org/10.5281/zenodo.24834177)
+* **Package 3 (ZK Audit Harness & SDKs):** [`10.5281/zenodo.24834185`](https://doi.org/10.5281/zenodo.24834185)
+
+---
+
 ## 1-Command Live Audit
 
 ```bash
