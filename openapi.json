@@ -25,6 +25,28 @@
         }
       }
     },
+    "/explorer": {
+      "get": {
+        "tags": [
+          "Public Docs & Examples"
+        ],
+        "summary": "Web Explorer",
+        "description": "Serves the BlockchainDorada Web3 Explorer, Interactive Wallet, and Public Developer Wiki.",
+        "operationId": "web_explorer_explorer_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "tags": [
