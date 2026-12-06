@@ -1,7 +1,7 @@
 # Playbook Universal de Auditoría Zero-Trust / Zero-Knowledge (`BlockchainDorada` + `Casco-PQC v3.0`)
 
 > **Plataforma en Vivo:** `https://blockchaindorada.onrender.com`  
-> **Repositorio Público:** `https://github.com/Formo21/BlockchainDorada`  
+> **Repositorio Público:** `https://github.com/Formo21/BlockchainDorada-Public-Audit`  
 > **Autor Principal:** **Gabriel Oscar Casco** `<omegavirtualmachine@gmail.com>` (*Independent Scientific Researcher, Formosa, Argentina*)
 
 Este playbook permite a **cualquier auditor humano o IA (Grok, Qwen, Claude, GPT, Gemini)** ejecutar una auditoría completa de caja negra con sus propios inputs, medir rendimiento, verificar ciberseguridad post-cuántica y confirmar cero filtración de secretos/IP.
@@ -37,6 +37,12 @@ Inspeccionar los JSON devueltos y confirmar ausencia total de:
    - Capa 1: `POST /api/v1/testnet/faucet` $\to$ `POST /api/v1/testnet/tx` $\to$ `GET /api/v1/testnet/state/{address}` y `GET /api/v1/testnet/blocks`.
    - Capa 2: `POST /api/v1/testnet/vm/execute` (verificar `loaded_from_snapshot: true` en la 2ª llamada y `rollback` intacto con `simulate_reentrancy: true`).
    - Capa 3: `POST /api/v1/testnet/blob` (con $>3\text{ KB}$ para forzar múltiples *chunks* de Fibonacci) $\to$ `GET /api/v1/testnet/blob/{blob_id}` (`verified_knot_and_aead: true`).
+7. **Auditoría Económica v4.0 (`DoradaStore` + Supabase PostgreSQL):**
+   - Tesorería Homeostática: `GET /api/v1/testnet/treasury` ($S_t + R_t = S_{\max}$, `invariant_holds: true`).
+   - Fábrica `PT-20`: `POST /api/v1/testnet/tokens/create` $\to$ `POST /api/v1/testnet/tokens/transfer` $\to$ `GET /api/v1/testnet/tokens/{token_id}/balance/{address}`.
+   - *Clearing* Multilateral ($\ker(D)$): `POST /api/v1/testnet/clearing/batch` (ciclo cerrado de 3 bancos $\to$ `liquidity_saved_pct: 100.0`, `pacioli_net_invariant_preserved: true`).
+   - `T-NFT` Persistente + Regalías: `POST /api/v1/testnet/tnft/mint` $\to$ `POST /api/v1/testnet/tnft/transfer` $\to$ `GET /api/v1/testnet/tnft/{token_id}`.
+   - Minería *Proof of Resonance*: `POST /api/v1/testnet/mine/propose` (flujo turbulento rechazado; flujo laminar aceptado con recompensa $\Delta E_t$) y `GET /api/v1/testnet/validators/{validator_id}`.
 
 ## Fase 6 — Dictamen Final
 Reportar: tabla de resultados observados, latencias medidas, evaluación frente a **NIST FIPS 203/204/205**, y estado de acreditación externa pendiente (criptoanálisis público / FIPS 140-3).
