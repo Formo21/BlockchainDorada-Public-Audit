@@ -483,6 +483,28 @@
         }
       }
     },
+    "/api/v1/docs/economy": {
+      "get": {
+        "tags": [
+          "Public Docs & Examples"
+        ],
+        "summary": "Get Public Economy Doc",
+        "description": "Returns the IP-safe public Tokenomics, Homeostatic Treasury, and Bank Gridlock Clearing specification.",
+        "operationId": "get_public_economy_doc_api_v1_docs_economy_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/docs/examples": {
       "get": {
         "tags": [
@@ -1188,6 +1210,146 @@
           }
         }
       }
+    },
+    "/api/v1/testnet/governance/dip/propose": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Dip Propose",
+        "description": "Submits a Dorada Improvement Proposal (DIP) guarded by the laminar Re < 1000 polygraph.",
+        "operationId": "testnet_dip_propose_api_v1_testnet_governance_dip_propose_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DIPProposeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/governance/dip/vote": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Dip Vote",
+        "description": "Casts a quadratic vote (cost = votes^2 PT-20) weighted by Prime Chord reputation.",
+        "operationId": "testnet_dip_vote_api_v1_testnet_governance_dip_vote_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DIPVoteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/governance/dips": {
+      "get": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet List Dips",
+        "description": "Lists all Dorada Improvement Proposals (DIPs) and their quadratic vote tallies.",
+        "operationId": "testnet_list_dips_api_v1_testnet_governance_dips_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/p2p/consensus-round": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet P2P Consensus Round",
+        "description": "Runs a multi-node BFT-PoR consensus quorum round (>= 2/3 validators, laminar Q/Re).",
+        "operationId": "testnet_p2p_consensus_round_api_v1_testnet_p2p_consensus_round_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/P2PConsensusRoundRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1304,6 +1466,82 @@
           "amount"
         ],
         "title": "ClearingObligation"
+      },
+      "DIPProposeRequest": {
+        "properties": {
+          "dip_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 3,
+            "title": "Dip Id"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 4,
+            "title": "Title"
+          },
+          "proposer_address": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Proposer Address"
+          },
+          "predicted_reynolds": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Predicted Reynolds",
+            "description": "Must satisfy laminar bound Re < 1000."
+          },
+          "lean4_verified": {
+            "type": "boolean",
+            "title": "Lean4 Verified",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "dip_id",
+          "title",
+          "proposer_address",
+          "predicted_reynolds"
+        ],
+        "title": "DIPProposeRequest"
+      },
+      "DIPVoteRequest": {
+        "properties": {
+          "dip_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 3,
+            "title": "Dip Id"
+          },
+          "voter_address": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Voter Address"
+          },
+          "support": {
+            "type": "boolean",
+            "title": "Support",
+            "default": true
+          },
+          "votes": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Votes",
+            "description": "Quadratic cost = votes^2 in PT-20."
+          }
+        },
+        "type": "object",
+        "required": [
+          "dip_id",
+          "voter_address",
+          "votes"
+        ],
+        "title": "DIPVoteRequest"
       },
       "EscrowRoundtripRequest": {
         "properties": {
@@ -1550,6 +1788,43 @@
         },
         "type": "object",
         "title": "OracleAttestRequest"
+      },
+      "P2PConsensusRoundRequest": {
+        "properties": {
+          "block_hash_phi256": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 16,
+            "title": "Block Hash Phi256"
+          },
+          "validator_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "minItems": 3,
+            "title": "Validator Ids"
+          },
+          "q_scaled": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Q Scaled",
+            "default": 10278
+          },
+          "reynolds": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Reynolds",
+            "default": 12
+          }
+        },
+        "type": "object",
+        "required": [
+          "block_hash_phi256",
+          "validator_ids"
+        ],
+        "title": "P2PConsensusRoundRequest"
       },
       "PoRProposeRequest": {
         "properties": {
