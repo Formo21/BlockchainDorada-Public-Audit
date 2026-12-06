@@ -72,6 +72,11 @@ curl -s -X POST http://localhost:8080/api/v1/audit/full \
 | **`GET /api/v1/testnet/state/{address}`** y **`GET /api/v1/testnet/blocks`** | Consulta saldo/nonce y lista bloques persistidos en `DoradaStore`. | `address`, `limit` |
 | **`POST /api/v1/testnet/vm/execute`** | Ejecuta `DoradaVM` con *snapshots* atómicos persistentes en disco (`DoradaStore` Capa 2) y *rollback* anti-reentrancia. | `contract_id`, `bytecode`, `default_storage`, `args`, `simulate_reentrancy` |
 | **`POST /api/v1/testnet/blob`** y **`GET /api/v1/testnet/blob/{blob_id}`** | Guarda y recupera blobs en *chunks* de Fibonacci cifrados con `AEAD` y sello topológico $\mathbb{F}_{2^{61}-1}$ (`DoradaStore` Capa 3). | `content_text`, `key_label`, `blob_id` |
+| **`GET /api/v1/testnet/treasury`** | Consulta el estado del Equilibrio Homeostático de Dos Reservorios ($S_t + R_t = S_{\max}$). | — |
+| **`POST /api/v1/testnet/tokens/create`**, **`/transfer`**, **`GET .../balance/{address}`** | Fábrica de tokens `PT-20` emitidos por usuarios, transferencias y consulta de saldos. | `symbol`, `name`, `creator_address`, `max_supply`, `initial_mint` |
+| **`POST /api/v1/testnet/clearing/batch`** | Ejecuta *clearing* multilateral en $\ker(D) \subset \mathbb{Z}$ para desbloquear *gridlock* bancario/B2B preservando posiciones netas. | `obligations`, `settle_on_chain` |
+| **`POST /api/v1/testnet/tnft/mint`**, **`/transfer`**, **`GET /api/v1/testnet/tnft/{token_id}`** | Emite y transfiere `T-NFTs` persistentes con regalías automáticas en protocolo (`royalty_bps`). | `token_id`, `owner_address`, `creator_address`, `royalty_bps`, `sale_price_pt20` |
+| **`POST /api/v1/testnet/mine/propose`** y **`GET /api/v1/testnet/validators/{validator_id}`** | Propone bloques laminares *Proof of Resonance* ($Q \ge 80.0$, $Re < 1000$) y consulta reputación de Acordes Primos. | `validator_id`, `q_scaled`, `reynolds`, `turbulent_fee_in` |
 
 ---
 

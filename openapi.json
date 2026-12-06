@@ -796,6 +796,398 @@
           }
         }
       }
+    },
+    "/api/v1/testnet/treasury": {
+      "get": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Get Treasury",
+        "description": "Returns Homeostatic Two-Reservoir Treasury state (S_t + R_t = S_max).",
+        "operationId": "testnet_get_treasury_api_v1_testnet_treasury_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/tokens/create": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Create User Token",
+        "description": "Creates a custom user-issued PT-20 token in DoradaStore.",
+        "operationId": "testnet_create_user_token_api_v1_testnet_tokens_create_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/tokens/transfer": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Transfer User Token",
+        "description": "Transfers a custom PT-20 user token between addresses.",
+        "operationId": "testnet_transfer_user_token_api_v1_testnet_tokens_transfer_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenTransferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/tokens/{token_id}/balance/{address}": {
+      "get": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Get User Token Balance",
+        "description": "Queries custom PT-20 token balance for an address.",
+        "operationId": "testnet_get_user_token_balance_api_v1_testnet_tokens__token_id__balance__address__get",
+        "parameters": [
+          {
+            "name": "token_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token Id"
+            }
+          },
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Address"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/clearing/batch": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Clearing Batch",
+        "description": "Executes exact-integer multilateral cycle clearing in ker(D) to unlock bank/B2B liquidity gridlock.",
+        "operationId": "testnet_clearing_batch_api_v1_testnet_clearing_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClearingBatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/tnft/mint": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Mint Tnft",
+        "description": "Mints a persistent T-NFT sealed with F_p Calugareanu-Moffatt invariant and on-protocol royalties.",
+        "operationId": "testnet_mint_tnft_api_v1_testnet_tnft_mint_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestnetTNFTMintRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/tnft/transfer": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Transfer Tnft",
+        "description": "Transfers a persistent T-NFT with automatic on-protocol royalty settlement in PT-20.",
+        "operationId": "testnet_transfer_tnft_api_v1_testnet_tnft_transfer_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestnetTNFTTransferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/tnft/{token_id}": {
+      "get": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Get Tnft",
+        "description": "Queries persistent T-NFT ownership, metadata, and knot seal.",
+        "operationId": "testnet_get_tnft_api_v1_testnet_tnft__token_id__get",
+        "parameters": [
+          {
+            "name": "token_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/mine/propose": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Mine Propose",
+        "description": "Submits a Proof-of-Resonance (PoR) laminar block proposal, distributing homeostatic epoch rewards.",
+        "operationId": "testnet_mine_propose_api_v1_testnet_mine_propose_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PoRProposeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/validators/{validator_id}": {
+      "get": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Get Validator",
+        "description": "Queries Proof-of-Resonance validator Prime Chord reputation and laminar epochs.",
+        "operationId": "testnet_get_validator_api_v1_testnet_validators__validator_id__get",
+        "parameters": [
+          {
+            "name": "validator_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Validator Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -861,6 +1253,57 @@
         },
         "type": "object",
         "title": "BridgeMigrateRequest"
+      },
+      "ClearingBatchRequest": {
+        "properties": {
+          "obligations": {
+            "items": {
+              "$ref": "#/components/schemas/ClearingObligation"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Obligations"
+          },
+          "settle_on_chain": {
+            "type": "boolean",
+            "title": "Settle On Chain",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "obligations"
+        ],
+        "title": "ClearingBatchRequest"
+      },
+      "ClearingObligation": {
+        "properties": {
+          "sender": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 2,
+            "title": "Sender"
+          },
+          "receiver": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 2,
+            "title": "Receiver"
+          },
+          "amount": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Amount"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sender",
+          "receiver",
+          "amount"
+        ],
+        "title": "ClearingObligation"
       },
       "EscrowRoundtripRequest": {
         "properties": {
@@ -1108,6 +1551,42 @@
         "type": "object",
         "title": "OracleAttestRequest"
       },
+      "PoRProposeRequest": {
+        "properties": {
+          "validator_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Validator Id"
+          },
+          "q_scaled": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Q Scaled",
+            "description": "Scaled Q-factor (8000 = 80.00).",
+            "default": 10278
+          },
+          "reynolds": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Reynolds",
+            "description": "Laminar flow requires Re < 1000.",
+            "default": 12
+          },
+          "turbulent_fee_in": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Turbulent Fee In",
+            "description": "Turbulent/spam fees recycled into R_t.",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "validator_id"
+        ],
+        "title": "PoRProposeRequest"
+      },
       "TNFTSealRequest": {
         "properties": {
           "token_id": {
@@ -1170,6 +1649,94 @@
           "address"
         ],
         "title": "TestnetFaucetRequest"
+      },
+      "TestnetTNFTMintRequest": {
+        "properties": {
+          "token_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 2,
+            "title": "Token Id"
+          },
+          "owner_address": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Owner Address"
+          },
+          "creator_address": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Creator Address"
+          },
+          "royalty_bps": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Royalty Bps",
+            "default": 500
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata",
+            "default": {}
+          },
+          "blob_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blob Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token_id",
+          "owner_address",
+          "creator_address"
+        ],
+        "title": "TestnetTNFTMintRequest"
+      },
+      "TestnetTNFTTransferRequest": {
+        "properties": {
+          "token_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 2,
+            "title": "Token Id"
+          },
+          "current_owner": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Current Owner"
+          },
+          "new_owner": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "New Owner"
+          },
+          "sale_price_pt20": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Sale Price Pt20",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "token_id",
+          "current_owner",
+          "new_owner"
+        ],
+        "title": "TestnetTNFTTransferRequest"
       },
       "TestnetTxRequest": {
         "properties": {
@@ -1281,6 +1848,82 @@
           "contract_id"
         ],
         "title": "TestnetVMRequest"
+      },
+      "TokenCreateRequest": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 2,
+            "title": "Symbol"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "creator_address": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Creator Address"
+          },
+          "max_supply": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Max Supply"
+          },
+          "initial_mint": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Initial Mint",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol",
+          "name",
+          "creator_address",
+          "max_supply"
+        ],
+        "title": "TokenCreateRequest"
+      },
+      "TokenTransferRequest": {
+        "properties": {
+          "token_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 4,
+            "title": "Token Id"
+          },
+          "sender": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Sender"
+          },
+          "receiver": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Receiver"
+          },
+          "amount": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Amount"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token_id",
+          "sender",
+          "receiver",
+          "amount"
+        ],
+        "title": "TokenTransferRequest"
       },
       "TxSimulateRequest": {
         "properties": {
