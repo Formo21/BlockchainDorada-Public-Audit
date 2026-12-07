@@ -41,3 +41,10 @@ $$Q = w_1 Q_{\text{work}} + w_2 Q_{\text{up}} + w_3 Q_{\text{loc}} + w_4 Q_{\tex
 - **$Q_{\text{hw}}$:** Atestación remota donde exista + costo temporal comprometido.
 - **$Q_{\text{pred}}$:** Mercados de predicción con riesgo asimétrico frente a mentiras de oráculo/IA.
 - **$P_{\text{slash}}$:** Penalización por doble firma, *downtime* o pruebas falsas.
+
+### Fórmula Exacta de `POST /api/v1/testnet/por/submit-evidence`
+Cada sub-métrica (`q_work`, `q_up`, `q_loc`, `q_hw`, `q_pred`) se expresa en escala entera `8000 = 80.00` (rango `[0, 15000]`):
+
+$$\text{composite\_q\_scaled} = \left\lfloor \frac{35 \cdot q_{\text{work}} + 25 \cdot q_{\text{up}} + 15 \cdot q_{\text{loc}} + 10 \cdot q_{\text{hw}} + 15 \cdot q_{\text{pred}}}{100} \right\rfloor$$
+
+- **Corte de elegibilidad (`eligible_for_laminar_mining`):** `composite_q_scaled >= 8000` (es decir, $\ge 80.00$).
