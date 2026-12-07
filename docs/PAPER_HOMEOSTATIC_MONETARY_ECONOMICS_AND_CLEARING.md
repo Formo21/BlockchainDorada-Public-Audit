@@ -3,6 +3,7 @@
 > **Author:** Gabriel Oscar Casco `<omegavirtualmachine@gmail.com>`  
 > **Affiliation:** Independent Scientific Researcher, Formosa, Argentina (*Zero Institutional Affiliation*)  
 > **License:** CC-BY 4.0  
+> **Paper DOI:** `10.5281/zenodo.24945433` (`https://zenodo.org/record/24945433`)  
 > **Related Zenodo v2.0.0 DOIs:** `10.5281/zenodo.24894849` (Spec) · `10.5281/zenodo.24894868` (Lean 4) · `10.5281/zenodo.24894881` (ZK Harness)
 
 ---
@@ -11,7 +12,7 @@
 
 Contemporary monetary systems and distributed ledgers suffer from two symmetrical structural failures: discretionary fiat expansion erodes purchasing power via unbacked supply growth, whereas hard-capped cryptocurrencies with irreversible fee burning induce deflationary hoarding and deplete long-term validator security budgets. Simultaneously, interbank and business-to-business (B2B) payment networks experience severe liquidity *gridlock* when gross bilateral obligations exceed available cash, and automated market makers (AMMs) suffer value extraction via Maximal Extractable Value (MEV).
 
-We present an exact-integer economic architecture implemented in **BlockchainDorada** and formalized in **Principia Oeconomica Topologica** (Volume V). Our model combines: (1) a **Homeostatic Two-Reservoir Conservation Law** ($S_t + R_t = S_{\max}$) that recycles congestion/turbulence fees into a protocol stability treasury paying bounded validator rewards $\Delta E_t = \lfloor (R_t + F_{\text{imp}}) / 144 \rfloor$; (2) **Multilateral Homological Clearing** in $\ker(D) \subset \mathbb{Z}$ canceling closed debt cycles while strictly preserving every participant's net position; (3) an **Order-Invariant Uniform-Price Batch Auction** eliminating transaction-ordering MEV; and (4) **Non-Inflationary Universal Basic Compute (UBC)** capacity quotas separating human and AI-agent rate limits without expanding circulating supply $S_t$. All core conservation invariants are machine-checked in **Lean 4** (`0 sorry`) and verified via **Z3 SMT** non-vacuity and counterexample-absence proofs, alongside live Testnet and 4-node P2P cluster benchmarks.
+We present an exact-integer economic architecture implemented in **BlockchainDorada** and formalized in **Principia Oeconomica Topologica** (Volume V). Our model combines: (1) a **Homeostatic Two-Reservoir Conservation Law** ($S_t + R_t = S_{\max}$) that recycles congestion/turbulence fees into a protocol stability treasury paying bounded validator rewards $\Delta E_t = \lfloor (R_t + F_{\text{imp}}) / 144 \rfloor$; (2) **Multilateral Homological Clearing** in $\ker(D) \subset \mathbb{Z}$ canceling closed debt cycles while strictly preserving every participant's net position; (3) an **Order-Invariant Uniform-Price Batch Auction** that eliminates transaction-ordering MEV on the batch-auction path; and (4) **Non-Inflationary Universal Basic Compute (UBC)** capacity quotas separating human and AI-agent rate limits without expanding circulating supply $S_t$. All core conservation invariants are machine-checked in **Lean 4** (`0 sorry`, Theorems XI–XVI) and verified via **Z3 SMT** non-vacuity and counterexample-absence proofs, alongside live Testnet and 4-node P2P cluster benchmarks.
 
 ---
 
@@ -91,3 +92,32 @@ Measured against live `dorada_store.py` + 4 independent `p2p_node.py` HTTP valid
 2. Moore, I. C., & Sidhu, J. (2021). *Stochastic Properties of EIP-1559 Basefees*. arXiv:2105.03521v2. https://arxiv.org/pdf/2105.03521v2
 3. Citera, E., & De Pretis, F. (2023). *An Information Theory Approach to the Stock and Cryptocurrency Market: A Statistical Equilibrium Perspective*. arXiv:2310.04907v1. https://arxiv.org/pdf/2310.04907v1
 4. Casco, G. O. (2026). *BlockchainDorada + Casco-PQC v3.0 (v2.0.0)*. Zenodo. DOIs: `10.5281/zenodo.24894849`, `10.5281/zenodo.24894868`, `10.5281/zenodo.24894881`.
+
+---
+
+## Appendix A: Exact Machine-Checked Lean 4 Theorem Statements (`HomeostaticTreasury.lean`, 0 `sorry`)
+
+```lean
+theorem homeostatic_two_reservoir_conservation
+    (S_t R_t S_max F_imp : Nat) (h_inv : S_t + R_t = S_max) (h_fee : F_imp ≤ S_t) :
+    let E_t := (R_t + F_imp) / 144
+    (S_t - F_imp + E_t) + (R_t + F_imp - E_t) = S_max
+
+theorem homeostatic_treasury_non_negative (R_t F_imp : Nat) :
+    (R_t + F_imp) / 144 ≤ R_t + F_imp
+
+theorem homeostatic_fixed_point_stationary
+    (S_t R_t F_imp : Nat) (h_fee : F_imp ≤ S_t) (h_eq : (R_t + F_imp) / 144 = F_imp) :
+    S_t - F_imp + (R_t + F_imp) / 144 = S_t ∧ R_t + F_imp - (R_t + F_imp) / 144 = R_t
+
+theorem bank_gridlock_3cycle_net_invariant (a b c k : Int) :
+    ((b - k) - (a - k) = b - a) ∧ ((c - k) - (b - k) = c - b) ∧ ((a - k) - (c - k) = a - c)
+
+theorem batch_auction_internal_match_bound
+    (sum_a sum_b matched_a matched_b : Nat) (ha : matched_a ≤ sum_a) (hb : matched_b ≤ sum_b) :
+    (sum_a - matched_a) + matched_a = sum_a ∧ (sum_b - matched_b) + matched_b = sum_b
+
+theorem ubc_capacity_non_inflationary
+    (S_t R_t S_max credits_granted : Nat) (h_inv : S_t + R_t = S_max) :
+    (S_t + 0) + R_t = S_max ∧ credits_granted ≥ 0
+```

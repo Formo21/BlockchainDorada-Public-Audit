@@ -1760,6 +1760,46 @@
           }
         }
       }
+    },
+    "/api/v1/audit/economy-stress": {
+      "post": {
+        "tags": [
+          "Zero-Knowledge Audit Harness"
+        ],
+        "summary": "Audit Economy Stress",
+        "description": "Reproducible economic stress-test harness where auditors inject custom S_max,\nepochs (up to 5000), turbulent fees, clearing cycles, and batch orders to verify\nhomeostatic conservation, Pacioli net invariance, and anti-MEV order invariance.",
+        "operationId": "audit_economy_stress_api_v1_audit_economy_stress_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EconomyStressRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2049,6 +2089,65 @@
           "votes"
         ],
         "title": "DIPVoteRequest"
+      },
+      "EconomyStressRequest": {
+        "properties": {
+          "s_max": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "S Max",
+            "default": 1000000000
+          },
+          "initial_treasury_ratio_pct": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Initial Treasury Ratio Pct",
+            "default": 20
+          },
+          "epochs": {
+            "type": "integer",
+            "maximum": 5000.0,
+            "minimum": 1.0,
+            "title": "Epochs",
+            "default": 500
+          },
+          "turbulent_fee_per_epoch": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Turbulent Fee Per Epoch",
+            "default": 50000
+          },
+          "clearing_cycles": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Clearing Cycles",
+            "default": 50
+          },
+          "clearing_cycle_amount": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Clearing Cycle Amount",
+            "default": 1000
+          },
+          "batch_orders": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BatchAuctionOrder"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Orders"
+          }
+        },
+        "type": "object",
+        "title": "EconomyStressRequest"
       },
       "EscrowRoundtripRequest": {
         "properties": {

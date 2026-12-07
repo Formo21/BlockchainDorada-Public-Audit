@@ -23,6 +23,7 @@ Proprietary internal implementations (PPU silicon RTL, internal `RNGR-F` topolog
 * **Package 1 (Whitepaper, Public Tokenomics & Spec):** [`10.5281/zenodo.24894849`](https://doi.org/10.5281/zenodo.24894849) (Concept DOI: `10.5281/zenodo.24834167`)
 * **Package 2 (Lean 4 Formal Verification — 14 Theorems):** [`10.5281/zenodo.24894868`](https://doi.org/10.5281/zenodo.24894868) (Concept DOI: `10.5281/zenodo.24834176`)
 * **Package 3 (ZK Audit Harness, 38+ Endpoint OpenAPI & SDKs):** [`10.5281/zenodo.24894881`](https://doi.org/10.5281/zenodo.24894881) (Concept DOI: `10.5281/zenodo.24834184`)
+* **Package 4 (Formal Economics Paper, Lean 4 Theorems XI–XVI & Cluster Benchmark):** [`10.5281/zenodo.24945433`](https://doi.org/10.5281/zenodo.24945433)
 
 ---
 
