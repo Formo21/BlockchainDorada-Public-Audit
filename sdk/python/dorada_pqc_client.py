@@ -99,8 +99,23 @@ class DoradaPQCClient:
     def faucet(self, address: str, amount_pt20: int = 10_000) -> Dict[str, Any]:
         return self._post("/api/v1/testnet/faucet", {"address": address, "amount_pt20": amount_pt20})
 
-    def transfer_pt20(self, sender: str, receiver: str, amount_pt20: int, memo: str = "") -> Dict[str, Any]:
-        return self._post("/api/v1/testnet/tx", {"sender": sender, "receiver": receiver, "amount_pt20": amount_pt20, "memo": memo})
+    def transfer_pt20(self, sender: str, receiver: str, amount_pt20: int, memo: str = "", nonce: Optional[int] = None, signature_hex: Optional[str] = None) -> Dict[str, Any]:
+        body: Dict[str, Any] = {"sender": sender, "receiver": receiver, "amount_pt20": amount_pt20, "memo": memo}
+        if nonce is not None:
+            body["nonce"] = nonce
+        if signature_hex is not None:
+            body["signature_hex"] = signature_hex
+        return self._post("/api/v1/testnet/tx", body)
+
+    def register_wallet(self, address: str, pubkey_hex: str, pop_signature_hex: str) -> Dict[str, Any]:
+        return self._post("/api/v1/testnet/wallet/register", {
+            "address": address,
+            "pubkey_hex": pubkey_hex,
+            "pop_signature_hex": pop_signature_hex,
+        })
+
+    def get_wallet(self, address: str) -> Dict[str, Any]:
+        return self._get(f"/api/v1/testnet/wallet/{address}")
 
     def get_state(self, address: str) -> Dict[str, Any]:
         return self._get(f"/api/v1/testnet/state/{address}")

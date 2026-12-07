@@ -1313,6 +1313,87 @@
         }
       }
     },
+    "/api/v1/testnet/wallet/register": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Wallet Register",
+        "description": "Registers an Ed25519 public key for an address via Proof-of-Possession; enforces signed txs thereafter.",
+        "operationId": "testnet_wallet_register_api_v1_testnet_wallet_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalletRegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/wallet/{address}": {
+      "get": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Wallet Get",
+        "description": "Checks whether an address has a registered cryptographic wallet key.",
+        "operationId": "testnet_wallet_get_api_v1_testnet_wallet__address__get",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Address"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/testnet/governance/dips": {
       "get": {
         "tags": [
@@ -1555,6 +1636,17 @@
             "minimum": 1.0,
             "title": "Votes",
             "description": "Quadratic cost = votes^2 in PT-20."
+          },
+          "signature_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signature Hex"
           }
         },
         "type": "object",
@@ -2025,6 +2117,17 @@
             "minimum": 0.0,
             "title": "Sale Price Pt20",
             "default": 0
+          },
+          "signature_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signature Hex"
           }
         },
         "type": "object",
@@ -2059,6 +2162,30 @@
             "maxLength": 256,
             "title": "Memo",
             "default": ""
+          },
+          "nonce": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nonce"
+          },
+          "signature_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signature Hex",
+            "description": "Required if sender has registered a wallet key."
           }
         },
         "type": "object",
@@ -2415,6 +2542,37 @@
           "keys"
         ],
         "title": "VerifyCertRequest"
+      },
+      "WalletRegisterRequest": {
+        "properties": {
+          "address": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Address"
+          },
+          "pubkey_hex": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Pubkey Hex",
+            "description": "32-byte Ed25519 public key hex."
+          },
+          "pop_signature_hex": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 128,
+            "title": "Pop Signature Hex",
+            "description": "64-byte Proof-of-Possession signature hex."
+          }
+        },
+        "type": "object",
+        "required": [
+          "address",
+          "pubkey_hex",
+          "pop_signature_hex"
+        ],
+        "title": "WalletRegisterRequest"
       }
     }
   },

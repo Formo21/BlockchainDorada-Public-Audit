@@ -34,7 +34,16 @@ export class DoradaPQCClient {
 
   // Web3 Persistent Testnet (DoradaStore + Supabase)
   faucet(address, amount_pt20 = 10000) { return this._post("/api/v1/testnet/faucet", { address, amount_pt20 }); }
-  transferPt20(sender, receiver, amount_pt20, memo = "") { return this._post("/api/v1/testnet/tx", { sender, receiver, amount_pt20, memo }); }
+  transferPt20(sender, receiver, amount_pt20, memo = "", nonce = null, signature_hex = null) {
+    const body = { sender, receiver, amount_pt20, memo };
+    if (nonce !== null) body.nonce = nonce;
+    if (signature_hex !== null) body.signature_hex = signature_hex;
+    return this._post("/api/v1/testnet/tx", body);
+  }
+  registerWallet(address, pubkey_hex, pop_signature_hex) {
+    return this._post("/api/v1/testnet/wallet/register", { address, pubkey_hex, pop_signature_hex });
+  }
+  getWallet(address) { return this._get(`/api/v1/testnet/wallet/${encodeURIComponent(address)}`); }
   getState(address) { return this._get(`/api/v1/testnet/state/${encodeURIComponent(address)}`); }
   listBlocks(limit = 20) { return this._get(`/api/v1/testnet/blocks?limit=${limit}`); }
   testnetVmExecute(params) { return this._post("/api/v1/testnet/vm/execute", params); }
