@@ -43,6 +43,18 @@ Inspeccionar los JSON devueltos y confirmar ausencia total de:
    - *Clearing* Multilateral ($\ker(D)$): `POST /api/v1/testnet/clearing/batch` (ciclo cerrado de 3 bancos $\to$ `liquidity_saved_pct: 100.0`, `pacioli_net_invariant_preserved: true`).
    - `T-NFT` Persistente + Regalías: `POST /api/v1/testnet/tnft/mint` $\to$ `POST /api/v1/testnet/tnft/transfer` $\to$ `GET /api/v1/testnet/tnft/{token_id}`.
    - Minería *Proof of Resonance*: `POST /api/v1/testnet/mine/propose` (flujo turbulento rechazado; flujo laminar aceptado con recompensa $\Delta E_t$) y `GET /api/v1/testnet/validators/{validator_id}`.
+8. **Auditoría de Autenticación de Wallets v6.0 (`Ed25519`, `ML-DSA-87` FIPS 204, o Híbrido `hybrid-ed25519-mldsa87`):**
+   - **Formato canónico exacto a firmar (UTF-8 sin espacios, llaves ordenadas alfabéticamente):**
+     `json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")`
+     (También verificable vía `POST /api/v1/testnet/wallet/canonical-message`).
+   - **Registro PoP (`POST /api/v1/testnet/wallet/register`):**
+     `{"action":"register","address":"<addr>","pubkey_hex":"<pk_lowercase_hex>"}`
+   - **Transacción `PT-20` (`POST /api/v1/testnet/tx`):**
+     `{"action":"tx","amount_pt20":100,"nonce":1,"receiver":"<to>","sender":"<addr>"}`
+   - **Transferencia `T-NFT` (`POST /api/v1/testnet/tnft/transfer`):**
+     `{"action":"tnft_transfer","current_owner":"<addr>","new_owner":"<to>","sale_price_pt20":0,"token_id":"<id>"}`
+   - **Voto `DIP` (`POST /api/v1/testnet/governance/dip/vote`):**
+     `{"action":"dip_vote","dip_id":"<id>","support":true,"voter_address":"<addr>","votes":3}`
 
 ## Fase 6 — Dictamen Final
 Reportar: tabla de resultados observados, latencias medidas, evaluación frente a **NIST FIPS 203/204/205**, y estado de acreditación externa pendiente (criptoanálisis público / FIPS 140-3).

@@ -1313,13 +1313,53 @@
         }
       }
     },
+    "/api/v1/testnet/wallet/canonical-message": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Wallet Canonical Message",
+        "description": "Returns the exact canonical UTF-8 JSON bytes (sorted keys, no spaces) that must be signed for PoP/txs.",
+        "operationId": "testnet_wallet_canonical_message_api_v1_testnet_wallet_canonical_message_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CanonicalMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/testnet/wallet/register": {
       "post": {
         "tags": [
           "Persistent Testnet (DoradaStore)"
         ],
         "summary": "Testnet Wallet Register",
-        "description": "Registers an Ed25519 public key for an address via Proof-of-Possession; enforces signed txs thereafter.",
+        "description": "Registers an Ed25519, NIST FIPS 204 ML-DSA-87, or Hybrid wallet via Proof-of-Possession.\nCanonical message to sign: json.dumps({\"action\":\"register\",\"address\":address,\"pubkey_hex\":pk.lower()}, sort_keys=True, separators=(\",\",\":\")).encode(\"utf-8\")",
         "operationId": "testnet_wallet_register_api_v1_testnet_wallet_register_post",
         "requestBody": {
           "content": {
@@ -1519,6 +1559,21 @@
         "type": "object",
         "title": "BridgeMigrateRequest"
       },
+      "CanonicalMessageRequest": {
+        "properties": {
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload",
+            "description": "Payload object, e.g. {\"action\":\"register\",\"address\":\"a\",\"pubkey_hex\":\"...\"}"
+          }
+        },
+        "type": "object",
+        "required": [
+          "payload"
+        ],
+        "title": "CanonicalMessageRequest"
+      },
       "ClearingBatchRequest": {
         "properties": {
           "obligations": {
@@ -1647,6 +1702,17 @@
               }
             ],
             "title": "Signature Hex"
+          },
+          "ml_dsa_87_sig_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ml Dsa 87 Sig Hex"
           }
         },
         "type": "object",
@@ -2128,6 +2194,17 @@
               }
             ],
             "title": "Signature Hex"
+          },
+          "ml_dsa_87_sig_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ml Dsa 87 Sig Hex"
           }
         },
         "type": "object",
@@ -2185,7 +2262,19 @@
               }
             ],
             "title": "Signature Hex",
-            "description": "Required if sender has registered a wallet key."
+            "description": "Ed25519 or ML-DSA-87 signature over canonical JSON."
+          },
+          "ml_dsa_87_sig_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ml Dsa 87 Sig Hex",
+            "description": "NIST FIPS 204 ML-DSA-87 signature hex (for hybrid/PQC wallets)."
           }
         },
         "type": "object",
@@ -2553,17 +2642,51 @@
           },
           "pubkey_hex": {
             "type": "string",
-            "maxLength": 64,
+            "maxLength": 12000,
             "minLength": 64,
             "title": "Pubkey Hex",
-            "description": "32-byte Ed25519 public key hex."
+            "description": "Ed25519 (64 hex) or ML-DSA-87 public key hex."
           },
           "pop_signature_hex": {
             "type": "string",
-            "maxLength": 128,
+            "maxLength": 20000,
             "minLength": 128,
             "title": "Pop Signature Hex",
-            "description": "64-byte Proof-of-Possession signature hex."
+            "description": "Signature over compact sorted JSON: {\"action\":\"register\",\"address\":...,\"pubkey_hex\":<lowercase>}."
+          },
+          "scheme": {
+            "type": "string",
+            "enum": [
+              "ed25519-pop",
+              "ml-dsa-87-cnsa2",
+              "hybrid-ed25519-mldsa87"
+            ],
+            "title": "Scheme",
+            "default": "ed25519-pop"
+          },
+          "ml_dsa_87_pk_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ml Dsa 87 Pk Hex",
+            "description": "Required for hybrid-ed25519-mldsa87 or ml-dsa-87-cnsa2."
+          },
+          "ml_dsa_87_sig_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ml Dsa 87 Sig Hex",
+            "description": "Required for hybrid-ed25519-mldsa87 or ml-dsa-87-cnsa2."
           }
         },
         "type": "object",

@@ -6,7 +6,9 @@
 This is the **public, IP-safe audit repository** for **BlockchainDorada** and **Casco-PQC v3.0 (CNSA 2.0 Hybrid)**.  
 Proprietary internal implementations (PPU silicon RTL, internal `RNGR-F` topologies, and magic constants) remain in the private core repository; this repository exposes everything required for transparent external verification:
 
-* **Live Zero-Knowledge Audit Harness:** [`https://blockchaindorada.onrender.com`](https://blockchaindorada.onrender.com) ([Swagger `/docs`](https://blockchaindorada.onrender.com/docs) | [`/openapi.json`](https://blockchaindorada.onrender.com/openapi.json))
+* **Live Zero-Knowledge Audit Harness & Web3 Explorer:** [`https://blockchaindorada.onrender.com/explorer`](https://blockchaindorada.onrender.com/explorer) ([Swagger `/docs`](https://blockchaindorada.onrender.com/docs) | [`/openapi.json`](https://blockchaindorada.onrender.com/openapi.json))
+* **Public Tokenomics & Clearing Spec:** [`docs/PUBLIC_TOKENOMICS_AND_CLEARING_SPEC.md`](docs/PUBLIC_TOKENOMICS_AND_CLEARING_SPEC.md)
+* **FIPS 140-3 Module Boundary Spec:** [`docs/FIPS_140_3_MODULE_BOUNDARY_SPEC.md`](docs/FIPS_140_3_MODULE_BOUNDARY_SPEC.md)
 * **OpenAPI 3.1.0 Contract:** [`openapi.json`](openapi.json)
 * **Security Claims & Threat Model:** [`docs/SECURITY_CLAIMS_AND_REDUCTIONS.md`](docs/SECURITY_CLAIMS_AND_REDUCTIONS.md)
 * **Universal Audit Playbook (Humans & AI Agents):** [`docs/UNIVERSAL_ZK_AUDIT_PLAYBOOK.md`](docs/UNIVERSAL_ZK_AUDIT_PLAYBOOK.md)
@@ -17,10 +19,10 @@ Proprietary internal implementations (PPU silicon RTL, internal `RNGR-F` topolog
 
 ---
 
-## Official Zenodo DOIs
-* **Package 1 (Whitepaper, Security Claims & OpenAPI):** [`10.5281/zenodo.24834168`](https://doi.org/10.5281/zenodo.24834168)
-* **Package 2 (Lean 4 Formal Verification):** [`10.5281/zenodo.24834177`](https://doi.org/10.5281/zenodo.24834177)
-* **Package 3 (ZK Audit Harness & SDKs):** [`10.5281/zenodo.24834185`](https://doi.org/10.5281/zenodo.24834185)
+## Official Zenodo DOIs (v2.0.0)
+* **Package 1 (Whitepaper, Public Tokenomics & Spec):** [`10.5281/zenodo.24894849`](https://doi.org/10.5281/zenodo.24894849) (Concept DOI: `10.5281/zenodo.24834167`)
+* **Package 2 (Lean 4 Formal Verification — 14 Theorems):** [`10.5281/zenodo.24894868`](https://doi.org/10.5281/zenodo.24894868) (Concept DOI: `10.5281/zenodo.24834176`)
+* **Package 3 (ZK Audit Harness, 38+ Endpoint OpenAPI & SDKs):** [`10.5281/zenodo.24894881`](https://doi.org/10.5281/zenodo.24894881) (Concept DOI: `10.5281/zenodo.24834184`)
 
 ---
 
