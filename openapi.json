@@ -549,6 +549,50 @@
         }
       }
     },
+    "/api/v1/docs/constitution": {
+      "get": {
+        "tags": [
+          "Public Docs & Examples"
+        ],
+        "summary": "Get Public Constitution Doc",
+        "description": "Returns the 6-Article Monetary Constitution, Q_SPEC_v1 KAT vectors, and PoR 2.0 formula.",
+        "operationId": "get_public_constitution_doc_api_v1_docs_constitution_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/docs/economic-paper": {
+      "get": {
+        "tags": [
+          "Public Docs & Examples"
+        ],
+        "summary": "Get Public Economic Paper Doc",
+        "description": "Returns the formal Economics Working Paper (Homeostatic Conservation, Clearing ker(D), Anti-MEV & UBC).",
+        "operationId": "get_public_economic_paper_doc_api_v1_docs_economic_paper_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/docs/examples": {
       "get": {
         "tags": [
