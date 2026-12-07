@@ -85,4 +85,15 @@ export class DoradaPQCClient {
   p2pConsensusRound(block_hash_phi256, validator_ids, q_scaled = 10278, reynolds = 12) {
     return this._post("/api/v1/testnet/p2p/consensus-round", { block_hash_phi256, validator_ids, q_scaled, reynolds });
   }
+  submitPorEvidence(params) { return this._post("/api/v1/testnet/por/submit-evidence", params); }
+  challengePor(validator_id, challenge_passed, slash_penalty = 2000) {
+    return this._post("/api/v1/testnet/por/challenge", { validator_id, challenge_passed, slash_penalty });
+  }
+  ammBatchAuction(orders, reserve_a = 1000000, reserve_b = 2000000) {
+    return this._post("/api/v1/testnet/amm/batch-auction", { reserve_a, reserve_b, orders });
+  }
+  claimUbc(address, agent_class = "human") {
+    return this._post("/api/v1/testnet/ubc/claim", { address, agent_class });
+  }
+  getUbcQuota(address) { return this._get(`/api/v1/testnet/ubc/quota/${encodeURIComponent(address)}`); }
 }

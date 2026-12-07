@@ -244,3 +244,33 @@ class DoradaPQCClient:
             "q_scaled": q_scaled,
             "reynolds": reynolds,
         })
+
+    # --- PoR 2.0, Anti-MEV Batch Auction & Universal Basic Compute (UBC) ---
+    def submit_por_evidence(self, validator_id: str, tip_block_hash: str, work_type: str = "ker_d_clearing", proof_digest_phi256: str = "", q_work: int = 9500, q_up: int = 9500, q_loc: int = 9000, q_hw: int = 8500, q_pred: int = 9000) -> Dict[str, Any]:
+        return self._post("/api/v1/testnet/por/submit-evidence", {
+            "validator_id": validator_id,
+            "tip_block_hash": tip_block_hash,
+            "work_type": work_type,
+            "proof_digest_phi256": proof_digest_phi256 or ("a" * 32),
+            "q_work": q_work, "q_up": q_up, "q_loc": q_loc, "q_hw": q_hw, "q_pred": q_pred,
+        })
+
+    def challenge_por(self, validator_id: str, challenge_passed: bool, slash_penalty: int = 2000) -> Dict[str, Any]:
+        return self._post("/api/v1/testnet/por/challenge", {
+            "validator_id": validator_id,
+            "challenge_passed": challenge_passed,
+            "slash_penalty": slash_penalty,
+        })
+
+    def amm_batch_auction(self, orders: List[Dict[str, Any]], reserve_a: int = 1_000_000, reserve_b: int = 2_000_000) -> Dict[str, Any]:
+        return self._post("/api/v1/testnet/amm/batch-auction", {
+            "reserve_a": reserve_a,
+            "reserve_b": reserve_b,
+            "orders": orders,
+        })
+
+    def claim_ubc(self, address: str, agent_class: str = "human") -> Dict[str, Any]:
+        return self._post("/api/v1/testnet/ubc/claim", {"address": address, "agent_class": agent_class})
+
+    def get_ubc_quota(self, address: str) -> Dict[str, Any]:
+        return self._get(f"/api/v1/testnet/ubc/quota/{address}")

@@ -527,6 +527,28 @@
         }
       }
     },
+    "/api/v1/docs/manifesto": {
+      "get": {
+        "tags": [
+          "Public Docs & Examples"
+        ],
+        "summary": "Get Public Manifesto Doc",
+        "description": "Returns the BlockchainDorada Manifesto, Mission, Vision, and Epoch Objectives.",
+        "operationId": "get_public_manifesto_doc_api_v1_docs_manifesto_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/docs/examples": {
       "get": {
         "tags": [
@@ -1493,10 +1515,241 @@
           }
         }
       }
+    },
+    "/api/v1/testnet/por/submit-evidence": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Por Submit Evidence",
+        "description": "Submits tip-bound useful work evidence for PoR 2.0 composite Q scoring.",
+        "operationId": "testnet_por_submit_evidence_api_v1_testnet_por_submit_evidence_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PoREvidenceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/por/challenge": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Por Challenge",
+        "description": "Evaluates a PoR 2.0 uptime/data challenge and slashes Prime Chord + Q on failure.",
+        "operationId": "testnet_por_challenge_api_v1_testnet_por_challenge_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PoRChallengeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/amm/batch-auction": {
+      "post": {
+        "tags": [
+          "Blockchain & Tokens"
+        ],
+        "summary": "Testnet Amm Batch Auction",
+        "description": "Executes an anti-MEV order-invariant uniform-price batch auction on PhaseLockAMM.",
+        "operationId": "testnet_amm_batch_auction_api_v1_testnet_amm_batch_auction_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AMMBatchAuctionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/ubc/claim": {
+      "post": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Ubc Claim",
+        "description": "Claims non-inflationary Universal Basic Compute (UBC) capacity credits for the current epoch.",
+        "operationId": "testnet_ubc_claim_api_v1_testnet_ubc_claim_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UBCClaimRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testnet/ubc/quota/{address}": {
+      "get": {
+        "tags": [
+          "Persistent Testnet (DoradaStore)"
+        ],
+        "summary": "Testnet Ubc Get Quota",
+        "description": "Queries remaining Universal Basic Compute (UBC) capacity credits for an address.",
+        "operationId": "testnet_ubc_get_quota_api_v1_testnet_ubc_quota__address__get",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Address"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AMMBatchAuctionRequest": {
+        "properties": {
+          "reserve_a": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Reserve A",
+            "default": 1000000
+          },
+          "reserve_b": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Reserve B",
+            "default": 2000000
+          },
+          "orders": {
+            "items": {
+              "$ref": "#/components/schemas/BatchAuctionOrder"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Orders"
+          }
+        },
+        "type": "object",
+        "required": [
+          "orders"
+        ],
+        "title": "AMMBatchAuctionRequest"
+      },
       "AMMSwapRequest": {
         "properties": {
           "reserve_a": {
@@ -1520,6 +1773,36 @@
         },
         "type": "object",
         "title": "AMMSwapRequest"
+      },
+      "BatchAuctionOrder": {
+        "properties": {
+          "trader": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 2,
+            "title": "Trader"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "A_TO_B",
+              "B_TO_A"
+            ],
+            "title": "Direction"
+          },
+          "amount_in": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Amount In"
+          }
+        },
+        "type": "object",
+        "required": [
+          "trader",
+          "direction",
+          "amount_in"
+        ],
+        "title": "BatchAuctionOrder"
       },
       "BridgeMigrateRequest": {
         "properties": {
@@ -2006,6 +2289,107 @@
         ],
         "title": "P2PConsensusRoundRequest"
       },
+      "PoRChallengeRequest": {
+        "properties": {
+          "validator_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Validator Id"
+          },
+          "challenge_passed": {
+            "type": "boolean",
+            "title": "Challenge Passed"
+          },
+          "slash_penalty": {
+            "type": "integer",
+            "maximum": 15000.0,
+            "minimum": 0.0,
+            "title": "Slash Penalty",
+            "default": 2000
+          }
+        },
+        "type": "object",
+        "required": [
+          "validator_id",
+          "challenge_passed"
+        ],
+        "title": "PoRChallengeRequest"
+      },
+      "PoREvidenceRequest": {
+        "properties": {
+          "validator_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Validator Id"
+          },
+          "tip_block_hash": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Tip Block Hash"
+          },
+          "work_type": {
+            "type": "string",
+            "enum": [
+              "ker_d_clearing",
+              "zk_verify",
+              "blob_audit"
+            ],
+            "title": "Work Type",
+            "default": "ker_d_clearing"
+          },
+          "proof_digest_phi256": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 16,
+            "title": "Proof Digest Phi256"
+          },
+          "q_work": {
+            "type": "integer",
+            "maximum": 15000.0,
+            "minimum": 0.0,
+            "title": "Q Work",
+            "default": 9500
+          },
+          "q_up": {
+            "type": "integer",
+            "maximum": 15000.0,
+            "minimum": 0.0,
+            "title": "Q Up",
+            "default": 9500
+          },
+          "q_loc": {
+            "type": "integer",
+            "maximum": 15000.0,
+            "minimum": 0.0,
+            "title": "Q Loc",
+            "default": 9000
+          },
+          "q_hw": {
+            "type": "integer",
+            "maximum": 15000.0,
+            "minimum": 0.0,
+            "title": "Q Hw",
+            "default": 8500
+          },
+          "q_pred": {
+            "type": "integer",
+            "maximum": 15000.0,
+            "minimum": 0.0,
+            "title": "Q Pred",
+            "default": 9000
+          }
+        },
+        "type": "object",
+        "required": [
+          "validator_id",
+          "tip_block_hash",
+          "proof_digest_phi256"
+        ],
+        "title": "PoREvidenceRequest"
+      },
       "PoRProposeRequest": {
         "properties": {
           "validator_id": {
@@ -2479,6 +2863,30 @@
         },
         "type": "object",
         "title": "TxSimulateRequest"
+      },
+      "UBCClaimRequest": {
+        "properties": {
+          "address": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Address"
+          },
+          "agent_class": {
+            "type": "string",
+            "enum": [
+              "human",
+              "ai_agent"
+            ],
+            "title": "Agent Class",
+            "default": "human"
+          }
+        },
+        "type": "object",
+        "required": [
+          "address"
+        ],
+        "title": "UBCClaimRequest"
       },
       "VMExecuteRequest": {
         "properties": {
