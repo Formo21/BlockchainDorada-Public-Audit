@@ -1800,6 +1800,68 @@
           }
         }
       }
+    },
+    "/api/v1/empirical/bcra-argentina": {
+      "get": {
+        "tags": [
+          "Zero-Knowledge Audit Harness"
+        ],
+        "summary": "Empirical Bcra Argentina",
+        "description": "Live empirical verification against Banco Central de la Republica Argentina (BCRA) API v4.0.\nRate-limited (10 req/min/IP) and cached for 60s to prevent abuse.",
+        "operationId": "empirical_bcra_argentina_api_v1_empirical_bcra_argentina_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/empirical/presupuesto-argentina": {
+      "get": {
+        "tags": [
+          "Zero-Knowledge Audit Harness"
+        ],
+        "summary": "Empirical Presupuesto Argentina",
+        "description": "Live empirical verification against Argentina Presupuesto Abierto API (requires PRESUPUESTO_ABIERTO_TOKEN env var).\nRate-limited (10 req/min/IP) and cached for 60s; token is never exposed.",
+        "operationId": "empirical_presupuesto_argentina_api_v1_empirical_presupuesto_argentina_get",
+        "parameters": [
+          {
+            "name": "ejercicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 2026,
+              "title": "Ejercicio"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
