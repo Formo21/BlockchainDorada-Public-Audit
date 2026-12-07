@@ -81,7 +81,7 @@ curl -s -X POST http://localhost:8080/api/v1/audit/full \
 | **`POST /api/v1/testnet/amm/batch-auction`** | Subasta por lotes *Anti-MEV* a precio uniforme con `fills` ordenados canónicamente. | `reserve_a`, `reserve_b`, `orders` |
 | **`POST /api/v1/testnet/ubc/claim`** y **`GET /api/v1/testnet/ubc/quota/{address}`** | Cuotas no inflacionarias de capacidad (*UBC*) diferenciadas por clase (`human` vs `ai_agent`). | `address`, `agent_class` |
 | **`POST /api/v1/audit/economy-stress`** | Simulador reproducible de estrés económico (hasta `5000` épocas, *clearing* $\ker(D)$ y *batch* anti-MEV). | `s_max`, `epochs`, `turbulent_fee_per_epoch`, `clearing_cycles` |
-| **`GET /api/v1/empirical/bcra-argentina`** y **`/presupuesto-argentina`** | Conexión en vivo (rate-limit `10/min/IP`, caché `60s`) a BCRA v4.0 y Presupuesto Abierto Argentina. | `ejercicio` (opcional en Presupuesto) |
+| **`GET /api/v1/empirical/bcra-argentina`**, **`/presupuesto-argentina`**, **`/kaggle-sme-clearing`** | Conexión en vivo (`10/min/IP`, caché `60s`) a BCRA v4.0, Presupuesto Abierto Argentina y benchmark sobre 3,279 facturas reales (Kaggle). | `ejercicio` (opcional en Presupuesto) |
 | **`GET /api/v1/docs/constitution`**, **`/economic-paper`**, **`/manifesto`** | Documentos públicos IP-safe de la Constitución Monetaria, Paper Económico (`10.5281/zenodo.24945433`) y Manifiesto. | — |
 
 ---

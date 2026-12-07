@@ -1862,6 +1862,26 @@
           }
         }
       }
+    },
+    "/api/v1/empirical/kaggle-sme-clearing": {
+      "get": {
+        "tags": [
+          "Zero-Knowledge Audit Harness"
+        ],
+        "summary": "Empirical Kaggle Sme Clearing",
+        "description": "Returns the reproducible real-invoice SME clearing benchmark report\n(3,279 real invoices from Kaggle findi360 CC-BY-4.0 + parameterized cyclic topology 15%/40%/70%).",
+        "operationId": "empirical_kaggle_sme_clearing_api_v1_empirical_kaggle_sme_clearing_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {

@@ -1,0 +1,51 @@
+{
+  "dataset": "findi360/accounts-payable-dataset-power-bi-excel (FactSupplierInvoices.csv)",
+  "real_invoices_loaded": 3279,
+  "unique_suppliers": 107,
+  "scenarios": [
+    {
+      "scenario": "A: 15% Ciclos (Empresas Aisladas)",
+      "cyclic_ratio": 0.15,
+      "obligations": 1000,
+      "gross_before_usd": 39997115.63,
+      "gross_after_usd": 37689129.21,
+      "liquidity_saved_usd": 2307986.42,
+      "liquidity_saved_pct": 5.77,
+      "cycles_cancelled": 56,
+      "pacioli_preserved": true,
+      "elapsed_ms": 6.8
+    },
+    {
+      "scenario": "B: 40% Ciclos (Cadena PyME Regional)",
+      "cyclic_ratio": 0.4,
+      "obligations": 1000,
+      "gross_before_usd": 39997115.63,
+      "gross_after_usd": 32868719.75,
+      "liquidity_saved_usd": 7128395.88,
+      "liquidity_saved_pct": 17.82,
+      "cycles_cancelled": 150,
+      "pacioli_preserved": true,
+      "elapsed_ms": 7.74
+    },
+    {
+      "scenario": "C: 70% Ciclos (Camara PyME Acoplada)",
+      "cyclic_ratio": 0.7,
+      "obligations": 1000,
+      "gross_before_usd": 39997115.63,
+      "gross_after_usd": 25634806.44,
+      "liquidity_saved_usd": 14362309.19,
+      "liquidity_saved_pct": 35.91,
+      "cycles_cancelled": 278,
+      "pacioli_preserved": true,
+      "elapsed_ms": 11.43
+    }
+  ],
+  "live_render_500_invoices_test": {
+    "gross_before_usd": 20179172.93,
+    "gross_after_usd": 16780452.48,
+    "liquidity_saved_pct": 16.84,
+    "cycles_cancelled": 73,
+    "pacioli_net_invariant_preserved": true
+  },
+  "chart_path": "C:\\Users\\HP\\Desktop\\ChipFrio_PPU\\TOE_Project_Suite\\BlockchainDorada\\reports\\charts\\kaggle_sme_clearing_benchmark.png"
+}

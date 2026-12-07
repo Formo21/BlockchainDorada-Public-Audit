@@ -75,6 +75,11 @@ Measured against live `dorada_store.py` + 4 independent `p2p_node.py` HTTP valid
 - **4-Node BFT-PoR Consensus:** `40/40` rounds finalized (`13.97` rounds/s), `P50 = 63.82 ms`, `P95 = 97.72 ms`, `P99 = 121.8 ms`.
 - **Byzantine Node-Failure Tolerance:** Terminating 1 of 4 nodes preserved `3/4` valid quorum (`byzantine_quorum_ok: true`).
 - **Multilateral Clearing Throughput:** `150` obligations (`50` 3-bank gridlock cycles) cleared in `24.41 ms` with `100.0%` gross liquidity saved and `pacioli_net_invariant_preserved: true`.
+- **Real-Invoice Mixed-Graph Clearing (`findi360` Kaggle AP, `3,279` real invoices, `107` suppliers, exact integer cents, parameterized cyclic topology):**
+  - **Scenario A (`15%` cycles, isolated firms):** `$2,307,986.42` saved (`5.77%`), `56` cycles in `6.80 ms`.
+  - **Scenario B (`40%` cycles, regional SME chain):** `$7,128,395.88` saved (`17.82%`), `150` cycles in `7.74 ms`.
+  - **Scenario C (`70%` cycles, coupled SME clearing house):** `$14,362,309.19` saved (`35.91%`), `278` cycles in `11.43 ms`.
+  - **Live Render 500-Invoice Batch:** `16.84%` saved (`73` cycles, `pacioli_net_invariant_preserved: true`). *(Note: Invoice amounts are empirical; counterparty cycle density is parameterized).*
 - **Live Cloud Production (`Render + Supabase PostgreSQL`):** Verified across all 14 tables with strict Row Level Security (RLS), `Ed25519` & `ML-DSA-87` wallet registration, KAT boundaries (`q_factor=79.99` rejected, `80.00/999` accepted, `80.00/1000` rejected), anti-MEV batching, and non-inflationary UBC quotas.
 
 ---
