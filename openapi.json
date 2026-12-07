@@ -2018,14 +2018,27 @@
             "type": "integer",
             "minimum": 0.0,
             "title": "Q Scaled",
-            "description": "Scaled Q-factor (8000 = 80.00).",
+            "description": "Scaled Q-factor (8000 = 80.00; < 8000 rejected).",
             "default": 10278
+          },
+          "q_factor": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q Factor",
+            "description": "Optional float Q-factor (e.g. 79.99 or 80.0); overrides q_scaled as round(q_factor * 100)."
           },
           "reynolds": {
             "type": "integer",
             "minimum": 0.0,
             "title": "Reynolds",
-            "description": "Laminar flow requires Re < 1000.",
+            "description": "Laminar flow requires Re < 1000 (>= 1000 rejected).",
             "default": 12
           },
           "turbulent_fee_in": {
