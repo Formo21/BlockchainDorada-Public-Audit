@@ -76,7 +76,13 @@ curl -s -X POST http://localhost:8080/api/v1/audit/full \
 | **`POST /api/v1/testnet/tokens/create`**, **`/transfer`**, **`GET .../balance/{address}`** | Fábrica de tokens `PT-20` emitidos por usuarios, transferencias y consulta de saldos. | `symbol`, `name`, `creator_address`, `max_supply`, `initial_mint` |
 | **`POST /api/v1/testnet/clearing/batch`** | Ejecuta *clearing* multilateral en $\ker(D) \subset \mathbb{Z}$ para desbloquear *gridlock* bancario/B2B preservando posiciones netas. | `obligations`, `settle_on_chain` |
 | **`POST /api/v1/testnet/tnft/mint`**, **`/transfer`**, **`GET /api/v1/testnet/tnft/{token_id}`** | Emite y transfiere `T-NFTs` persistentes con regalías automáticas en protocolo (`royalty_bps`). | `token_id`, `owner_address`, `creator_address`, `royalty_bps`, `sale_price_pt20` |
-| **`POST /api/v1/testnet/mine/propose`** y **`GET /api/v1/testnet/validators/{validator_id}`** | Propone bloques laminares *Proof of Resonance* ($Q \ge 80.0$, $Re < 1000$) y consulta reputación de Acordes Primos. | `validator_id`, `q_scaled`, `reynolds`, `turbulent_fee_in` |
+| **`POST /api/v1/testnet/mine/propose`** y **`GET /api/v1/testnet/validators/{validator_id}`** | Propone bloques laminares *Proof of Resonance* ($Q \ge 80.0$, $Re < 1000$) y consulta reputación de Acordes Primos. | `validator_id`, `q_scaled`, `q_factor`, `reynolds`, `turbulent_fee_in` |
+| **`POST /api/v1/testnet/por/submit-evidence`** y **`/por/challenge`** | Envía evidencia verificable de trabajo útil (`PoR 2.0`) y evalúa *challenges* con *slashing* automático. | `validator_id`, `tip_block_hash`, `q_work..q_pred`, `challenge_passed` |
+| **`POST /api/v1/testnet/amm/batch-auction`** | Subasta por lotes *Anti-MEV* a precio uniforme con `fills` ordenados canónicamente. | `reserve_a`, `reserve_b`, `orders` |
+| **`POST /api/v1/testnet/ubc/claim`** y **`GET /api/v1/testnet/ubc/quota/{address}`** | Cuotas no inflacionarias de capacidad (*UBC*) diferenciadas por clase (`human` vs `ai_agent`). | `address`, `agent_class` |
+| **`POST /api/v1/audit/economy-stress`** | Simulador reproducible de estrés económico (hasta `5000` épocas, *clearing* $\ker(D)$ y *batch* anti-MEV). | `s_max`, `epochs`, `turbulent_fee_per_epoch`, `clearing_cycles` |
+| **`GET /api/v1/empirical/bcra-argentina`** y **`/presupuesto-argentina`** | Conexión en vivo (rate-limit `10/min/IP`, caché `60s`) a BCRA v4.0 y Presupuesto Abierto Argentina. | `ejercicio` (opcional en Presupuesto) |
+| **`GET /api/v1/docs/constitution`**, **`/economic-paper`**, **`/manifesto`** | Documentos públicos IP-safe de la Constitución Monetaria, Paper Económico (`10.5281/zenodo.24945433`) y Manifiesto. | — |
 
 ---
 
